@@ -1,0 +1,54 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "0.67b1"
+
+package:
+  name: opentelemetry-instrumentation-tornado
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/source/o/opentelemetry-instrumentation-tornado/opentelemetry_instrumentation_tornado-${{ version }}.tar.gz
+  sha256: 6c0ccd94704302863a944c875ae33729f4d877d9121c3da123223f3b7eb607ea
+
+build:
+  number: 1
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - hatchling
+  run:
+    - python >=${{ python_min }}
+    - opentelemetry-api ~=1.12
+    - opentelemetry-instrumentation ==0.67b1
+    - opentelemetry-semantic-conventions ==0.67b1
+    - opentelemetry-util-http ==0.67b1
+
+tests:
+  - python:
+      imports:
+        - opentelemetry
+        - opentelemetry.instrumentation
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://github.com/open-telemetry/opentelemetry-python-contrib/tree/main/instrumentation/opentelemetry-instrumentation-tornado
+  license: Apache-2.0
+  license_file: LICENSE
+  summary: Tornado instrumentation for OpenTelemetry
+  description: |
+    Tornado instrumentation for OpenTelemetry
+  repository: https://github.com/open-telemetry/opentelemetry-python-contrib
+
+extra:
+  recipe-maintainers:
+    - rxm7706
+    - mariusvniekerk
